@@ -29,39 +29,28 @@
             letter-spacing: 0.5px;
         }
 
-        /* NAVIGATION */
+        /* NAVIGATION MINIMALIS (Tanpa Logo & Tombol) */
         nav {
             background: white;
             box-shadow: 0 2px 15px rgba(0,0,0,0.05);
             padding: 1rem 5%;
             display: flex;
-            justify-content: space-between;
+            justify-content: center; /* Menu ditengahkan */
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .brand svg { width: 42px; height: 42px; }
-        .brand-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #1e293b;
-        }
-        .brand-name span { color: #dc2626; }
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 2.5rem;
             list-style: none;
         }
         .nav-links a {
             font-weight: 500;
             color: #475569;
             transition: color 0.3s;
+            font-size: 1.05rem;
         }
         .nav-links a:hover { color: #dc2626; }
 
@@ -82,7 +71,7 @@
 
         /* HERO */
         .hero {
-            padding: 4rem 5%;
+            padding: 4rem 5% 5rem;
             text-align: center;
             background: linear-gradient(180deg, #fef2f2 0%, #f8fafc 100%);
         }
@@ -210,9 +199,7 @@
         }
         footer strong { color: white; }
 
-        /* ============================================ */
-        /* 🟢 FLOATING WHATSAPP BUTTON (BARU) */
-        /* ============================================ */
+        /* FLOATING WHATSAPP BUTTON */
         .wa-float {
             position: fixed;
             bottom: 25px;
@@ -222,7 +209,6 @@
             align-items: center;
             gap: 10px;
         }
-
         .wa-tooltip {
             background: white;
             color: #1e293b;
@@ -237,12 +223,10 @@
             pointer-events: none;
             white-space: nowrap;
         }
-
         .wa-float:hover .wa-tooltip {
             opacity: 1;
             transform: translateX(0);
         }
-
         .wa-button {
             width: 60px;
             height: 60px;
@@ -255,20 +239,16 @@
             transition: all 0.3s ease;
             position: relative;
         }
-
         .wa-button:hover {
             transform: scale(1.1);
             background: #1ebe5b;
         }
-
         .wa-button svg {
             width: 32px;
             height: 32px;
             fill: white;
             z-index: 2;
         }
-
-        /* Animasi Pulse Ring */
         .wa-button::before {
             content: '';
             position: absolute;
@@ -279,32 +259,26 @@
             animation: pulse-ring 2s infinite;
             z-index: 1;
         }
-
         @keyframes pulse-ring {
-            0% {
-                transform: scale(1);
-                opacity: 0.7;
-            }
-            100% {
-                transform: scale(1.7);
-                opacity: 0;
-            }
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.7); opacity: 0; }
         }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            .nav-links { gap: 1.2rem; font-size: 0.9rem; }
             .hero h1 { font-size: 2rem; }
             .social-proof { flex-direction: column; gap: 1rem; align-items: center; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             .hero-logo { width: 130px; height: 130px; }
             .wa-button { width: 55px; height: 55px; }
             .wa-button svg { width: 28px; height: 28px; }
-            .wa-tooltip { display: none; } /* Sembunyikan tooltip di mobile */
+            .wa-tooltip { display: none; }
         }
         @media (max-width: 480px) {
             .logo-grid { grid-template-columns: 1fr; }
             .wa-float { bottom: 15px; right: 15px; }
+            .nav-links { gap: 0.8rem; font-size: 0.85rem; }
         }
     </style>
 </head>
@@ -315,22 +289,14 @@
         🎉 PROMO AKHIR TAHUN (Diskon 55%) — Penawaran Terbatas!
     </div>
 
-    <!-- NAVIGATION -->
+    <!-- NAVIGATION MINIMALIS -->
     <nav>
-        <div class="brand">
-            <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="120,415 630,415 310,760 100,760 310,555 195,555" fill="#1a1a1a"/>
-                <polygon points="100,230 810,230 890,410 750,580 830,760 650,760 650,580 560,580 740,370 170,370" fill="#dc2626"/>
-            </svg>
-            <div class="brand-name">Rio<span>Desain</span></div>
-        </div>
         <ul class="nav-links">
             <li><a href="#beranda">Beranda</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#harga">Harga</a></li>
             <li><a href="#kontak">Kontak</a></li>
         </ul>
-        <a href="https://wa.me/6287859801219?text=Halo%20Rio%20Desain%2C%20saya%20ingin%20pesan%20logo" class="btn-primary" target="_blank">Pesan Sekarang</a>
     </nav>
 
     <!-- HERO SECTION -->
@@ -391,16 +357,13 @@
         <p style="margin-top: 0.5rem;">Jasa Pembuatan Logo Profesional Terpercaya di Indonesia</p>
     </footer>
 
-    <!-- ============================================ -->
-    <!-- 🟢 FLOATING WHATSAPP BUTTON (BARU) -->
-    <!-- ============================================ -->
+    <!-- FLOATING WHATSAPP BUTTON -->
     <div class="wa-float">
         <div class="wa-tooltip">Chat Rio Desain 👋</div>
         <a href="https://wa.me/6287859801219?text=Halo%20Rio%20Desain%2C%20saya%20ingin%20konsultasi%20logo" 
            class="wa-button" 
            target="_blank" 
            aria-label="Chat WhatsApp Rio Desain">
-            <!-- Ikon WhatsApp Resmi (SVG) -->
             <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                 <path d="M16.004 0h-.008C7.174 0 .001 7.176.001 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.3l6.106-1.954A15.9 15.9 0 0 0 16.004 32C24.827 32 32 24.822 32 16S24.827 0 16.004 0zm9.31 22.594c-.386 1.09-1.918 1.994-3.14 2.258-.836.178-1.928.32-5.604-1.204-4.68-1.94-7.696-6.694-7.932-7.004-.226-.31-1.9-2.532-1.9-4.83s1.166-3.416 1.636-3.896c.386-.394.868-.574 1.36-.594.328-.014.622-.01.884.006.414.018.622.04.894.696.34.824 1.166 2.848 1.266 3.056.102.208.204.484.062.756-.132.282-.248.406-.456.644-.208.238-.404.42-.612.676-.19.222-.404.46-.166.872.238.404 1.058 1.742 2.27 2.82 1.562 1.39 2.858 1.83 3.306 2.018.334.14.73.106.974-.154.308-.328.69-.884 1.078-1.43.276-.39.624-.438.986-.302.37.128 2.322 1.094 2.722 1.292.398.198.66.294.756.458.094.166.094.94-.292 2.03z"/>
             </svg>
