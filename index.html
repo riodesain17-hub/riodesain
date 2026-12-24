@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rio Desain — Studio Desain Minimalis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --muted:#71717a;
+    --line:#e7e7e7;
+    --soft:#fafafa;
+    --red:#E60012;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;color:var(--ink);background:#fff;
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:auto;padding:0 28px}
+
+  .label{
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:40px;
+  }
+  .label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:.04em}
+  .brand svg{width:26px;height:26px}
+  .links{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--muted)}
+  .links a{transition:color .25s}
+  .links a:hover{color:var(--ink)}
+  .btn{
+    font-size:14px;font-weight:600;padding:11px 22px;border-radius:100px;
+    background:var(--ink);color:#fff;transition:.3s;
+  }
+  .btn:hover{background:var(--red)}
+  .burger{display:none;background:none;border:none;font-size:22px;cursor:pointer}
+
+  .hero{padding:110px 0 90px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .hero h1{
+    font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.08;
+    font-weight:700;letter-spacing:-.02em;margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p{color:var(--muted);max-width:440px;margin-bottom:36px;font-size:16px}
+  .hero-actions{display:flex;align-items:center;gap:28px}
+  .link-arrow{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:.3s}
+  .link-arrow:hover{color:var(--red);border-color:var(--red);gap:14px}
+  .hero-logo{
+    border:1px solid var(--line);border-radius:24px;padding:56px;
+    display:flex;align-items:center;justify-content:center;background:var(--soft);
+  }
+  .hero-logo svg{width:100%;max-width:300px}
+
+  /* ===== MARQUEE JASA BERJALAN ===== */
+  .marquee-wrap{border-block:1px solid var(--line);overflow:hidden;background:var(--soft)}
+  .marquee{
+    display:flex;overflow:hidden;white-space:nowrap;
+    padding:22px 0;
+  }
+  .marquee.reverse{padding:22px 0;border-top:1px solid var(--line)}
+  .track{display:inline-flex;gap:48px;animation:scroll 28s linear infinite;flex-shrink:0}
+  .marquee.reverse .track{animation:scroll-reverse 32s linear infinite}
+  .track span{
+    font-family:'Space Grotesk';font-weight:500;font-size:15px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+    display:inline-flex;align-items:center;gap:48px;
+  }
+  .track span::after{
+    content:"◆";color:var(--red);font-size:10px;
+  }
+  .track span:last-child::after{display:none}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @keyframes scroll-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+  section{padding:100px 0}
+  .svc{
+    display:grid;grid-template-columns:70px 1fr 1.1fr 40px;gap:24px;align-items:center;
+    padding:36px 0;border-top:1px solid var(--line);transition:.35s;cursor:pointer;
+  }
+  .svc:last-child{border-bottom:1px solid var(--line)}
+  .svc .num{font-family:'Space Grotesk';font-size:14px;color:var(--muted)}
+  .svc h3{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:600;transition:.3s}
+  .svc p{color:var(--muted);font-size:14.5px}
+  .svc .arrow{font-size:20px;color:var(--muted);transition:.35s;opacity:0}
+  .svc:hover{padding-left:14px}
+  .svc:hover h3{color:var(--red)}
+  .svc:hover .arrow{opacity:1;transform:translateX(6px);color:var(--red)}
+  .svc:hover .num{color:var(--red)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .work{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+  .work .ph{width:100%;height:100%;transition:transform .5s ease}
+  .work:hover .ph{transform:scale(1.04)}
+  .g1{background:linear-gradient(145deg,#141414,#3a3a3a)}
+  .g2{background:linear-gradient(145deg,#E60012,#8f0009)}
+  .g3{background:linear-gradient(145deg,#262626,#000)}
+  .g4{background:linear-gradient(145deg,#E60012,#141414)}
+  .work .info{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),transparent 55%);
+    color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;
+    opacity:0;transition:.4s}
+  .work:hover .info{opacity:1}
+  .work .info small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ff9aa2}
+  .work .info h3{font-size:20px;font-weight:600;margin-top:4px}
+
+  .stats{background:var(--soft);border-block:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
+  .stats h3{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+  .stats h3 span{color:var(--red)}
+  .stats p{color:var(--muted);font-size:14px;margin-top:6px}
+
+  .cta{text-align:center}
+  .cta h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:760px;margin:0 auto 20px}
+  .cta h2 em{font-style:normal;color:var(--red)}
+  .cta p{color:var(--muted);margin-bottom:40px}
+  .cta-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .btn-line{border:1px solid var(--line);border-radius:100px;padding:12px 26px;font-size:14px;font-weight:600;transition:.3s}
+  .btn-line:hover{border-color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot .brand{font-size:15px}
+  .foot a:hover{color:var(--red)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:48px}
+    .hero{padding:70px 0 60px}
+    .svc{grid-template-columns:50px 1fr;gap:14px}
+    .svc p,.svc .arrow{display:none}
+    .grid2{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr;gap:34px}
+  }
+  @media(max-width:640px){
+    .links{position:fixed;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;gap:0;padding:10px 28px;display:none}
+    .links.open{display:flex}
+    .links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .track span{font-size:13px;gap:32px}
+    .track span::after{font-size:8px}
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="logo" viewBox="0 0 2300 2300">
+    <polygon points="235,540 1875,540 2055,940 1710,1310 1915,1750 1490,1750 1260,1310 1690,860 395,855" fill="#E60012"/>
+    <polygon points="290,955 1450,955 710,1750 250,1750 705,1275 435,1275" fill="#111"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg> Rio Desain</a>
+    <nav class="links" id="links">
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#kontak" class="btn">Mulai Proyek</a>
+    <button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <div class="reveal">
+      <h1>Desain yang membuat merek Anda <em>diingat.</em></h1>
+      <p>Studio desain identitas visual & branding. Logo, kemasan, dan media sosial — dikerjakan dengan presisi dan rasa.</p>
+      <div class="hero-actions">
+        <a href="#kontak" class="btn">Konsultasi Gratis</a>
+        <a href="#portofolio" class="link-arrow">Lihat Karya <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-logo reveal">
+      <svg><use href="#logo"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE JASA BERJALAN (2 BARIS) ===== -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <div class="track">
+      <span>Desain Banner</span>
+      <span>Desain Feed IG</span>
+      <span>Desain Flyer</span>
+      <span>Desain Logo</span>
+      <span>Desain Sertifikat</span>
+      <span>Desain Brosur</span>
+      <span>Desain ID Card</span>
+      <span>Desain Undangan</span>
+      <span>Desain Produk</span>
+      <span>Desain Kaos</span>
+    </div>
+    <div class="track" aria-hidden="true">
+      <span>Desain Banner</span>
+      <span>Desain Feed IG</span>
+      <span>Desain Flyer</span>
+      <span>Desain Logo</span>
+      <span>Desain Sertifikat</span>
+      <span>Desain Brosur</span>
+      <span>Desain ID Card</span>
+      <span>Desain Undangan</span>
+      <span>Desain Produk</span>
+      <span>Desain Kaos</span>
+    </div>
+  </div>
+  <div class="marquee reverse">
+    <div class="track">
+      <span>Branding Identitas</span>
+      <span>Desain Kemasan</span>
+      <span>Desain Stationery</span>
+      <span>Desain UI/UX</span>
+      <span>Desain Stiker</span>
+      <span>Desain Menu</span>
+      <span>Desain Kartu Nama</span>
+      <span>Desain Poster</span>
+      <span>Desain Spanduk</span>
+      <span>Dan Lainnya</span>
+    </div>
+    <div class="track" aria-hidden="true">
+      <span>Branding Identitas</span>
+      <span>Desain Kemasan</span>
+      <span>Desain Stationery</span>
+      <span>Desain UI/UX</span>
+      <span>Desain Stiker</span>
+      <span>Desain Menu</span>
+      <span>Desain Kartu Nama</span>
+      <span>Desain Poster</span>
+      <span>Desain Spanduk</span>
+      <span>Dan Lainnya</span>
+    </div>
+  </div>
+</div>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="label reveal">01 — Layanan</div>
+    <div class="svc reveal"><span class="num">(01)</span><h3>Desain Logo</h3><p>Logo unik, bermakna, dan siap dipakai di semua media.</p><span class="arrow">→</span></div>
+    <div class="svc reveal"><span class="num">(02)</span><h3>Branding Identitas</h3><p>Panduan merek lengkap: warna, tipografi, dan penerapan visual.</p><span class="arrow">→</span></div>
+    <div class="svc reveal"><span class="num">(03)</span><h3>Desain Kemasan</h3><p>Kemasan produk yang menarik di rak dan fungsional di produksi.</p><span class="arrow">→</span></div>
+    <div class="svc reveal"><span class="num">(04)</span><h3>Media Sosial</h3><p>Template konten yang konsisten untuk memperkuat kehadiran digital.</p><span class="arrow">→</span></div>
+  </div>
+</section>
+
+<section id="portofolio" style="background:var(--soft);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="label reveal">02 — Karya Terpilih</div>
+    <div class="grid2">
+      <div class="work reveal"><div class="ph g1"></div><div class="info"><small>Branding</small><h3>Stationery Set Premium</h3></div></div>
+      <div class="work reveal"><div class="ph g2"></div><div class="info"><small>Packaging</small><h3>Kopi Kemasan Retail</h3></div></div>
+      <div class="work reveal"><div class="ph g3"></div><div class="info"><small>UI/UX</small><h3>Aplikasi Mobile Klien</h3></div></div>
+      <div class="work reveal"><div class="ph g4"></div><div class="info"><small>Guideline</small><h3>Brand Book & Identitas</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="tentang">
+  <div class="wrap">
+    <div class="reveal"><h3>500<span>+</span></h3><p>Proyek Selesai</p></div>
+    <div class="reveal"><h3>300<span>+</span></h3><p>Klien Puas</p></div>
+    <div class="reveal"><h3>5<span> Thn</span></h3><p>Pengalaman</p></div>
+  </div>
+</section>
+
+<section class="cta" id="kontak">
+  <div class="wrap">
+    <div class="label reveal" style="justify-content:center">03 — Kontak</div>
+    <h2 class="reveal">Punya proyek? <em>Mari kita</em> kerjakan bersama.</h2>
+    <p class="reveal">Respons cepat dalam 24 jam. Konsultasi awal tanpa biaya.</p>
+    <div class="cta-links reveal">
+      <a class="btn" href="https://wa.me/6281234567890">WhatsApp</a>
+      <a class="btn-line" href="mailto:halo@riodesain.id">halo@riodesain.id</a>
+      <a class="btn-line" href="#">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg> Rio Desain</a>
+    <p>© <span id="year"></span> Rio Desain. All rights reserved.</p>
+    <a href="#beranda">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('links').classList.remove('open')));
+</script>
+</body>
+</html>
